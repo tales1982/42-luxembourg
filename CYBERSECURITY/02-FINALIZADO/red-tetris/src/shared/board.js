@@ -71,4 +71,7 @@ export const getSpectrum = (board) =>
   });
 
 // Board with the falling piece drawn on it, for display.
+// Invisible mode: locked blocks disappear, only penalty lines stay visible.
+export const hideLocked = (board) => board.map((row) => row.map((c) => (c === PENALTY ? c : EMPTY)));
+
 export const renderBoard = (board, piece) => (piece ? mergePiece(board, piece) : board);

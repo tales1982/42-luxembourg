@@ -1,3 +1,4 @@
+import { MODES } from '../shared/engine.js';
 import { TYPES, shuffle } from '../shared/pieces.js';
 import Piece from './Piece.js';
 
@@ -17,6 +18,7 @@ export default class Game {
     this.pieces = [];
     this.winner = null;
     this.solo = false;
+    this.mode = 'classic';
   }
 
   addPlayer(player) {
@@ -41,13 +43,14 @@ export default class Game {
     return this.players.size === 0;
   }
 
-  start(playerId) {
+  start(playerId, mode = 'classic') {
     if (!this.players.get(playerId)?.isHost) throw new GameError('Only the host can start the game');
     if (this.status === 'playing') throw new GameError('Game already started');
     this.players.forEach((p) => p.reset());
     this.pieces = [];
     this.winner = null;
     this.solo = this.players.size === 1;
+    this.mode = MODES.includes(mode) ? mode : 'classic';
     this.status = 'playing';
   }
 
@@ -83,6 +86,6 @@ export default class Game {
   }
 
   toJSON() {
-    return { name: this.name, status: this.status, winner: this.winner, players: this.getPlayers().map((p) => p.toJSON()) };
+    return { name: this.name, status: this.status, mode: this.mode, winner: this.winner, players: this.getPlayers().map((p) => p.toJSON()) };
   }
 }

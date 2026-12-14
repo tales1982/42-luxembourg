@@ -1,15 +1,16 @@
 import { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router';
-import { createBoard, renderBoard } from '../../shared/board.js';
+import { createBoard, hideLocked, renderBoard } from '../../shared/board.js';
+import { MODES, getLevel, tickInterval } from '../../shared/engine.js';
 import { useInterval } from '../hooks/useInterval.js';
 import { useKeyboard } from '../hooks/useKeyboard.js';
-import { selectGame, selectMe, selectOpponents } from '../store/gameSlice.js';
+import { modeSelected, selectGame, selectMe, selectOpponents } from '../store/gameSlice.js';
 import { joinRoom, leaveRoom, playerAction, startGame } from '../store/thunks.js';
 import Board from './Board.jsx';
+import Highscores from './Highscores.jsx';
 import Spectrum from './Spectrum.jsx';
 
-export const TICK_MS = 500;
 const EMPTY_BOARD = createBoard();
 
 const statusMessage = (game, me) => {
@@ -36,10 +37,13 @@ const GameRoom = () => {
 
   const playing = game.roomStatus === 'playing' && game.engine?.status === 'playing';
   const onAction = useCallback((action) => dispatch(playerAction(action)), [dispatch]);
-  useInterval(() => onAction('tick'), playing ? TICK_MS : null);
+  useInterval(() => onAction('tick'), playing ? tickInterval(game.mode, game.engine.lines) : null);
   useKeyboard(onAction, playing);
 
-  const cells = game.engine ? renderBoard(game.engine.board, game.engine.piece) : EMPTY_BOARD;
+  const engine = game.engine;
+  const board = engine && game.mode === 'invisible' && engine.status === 'playing' ? hideLocked(engine.board) : engine?.board;
+  const cells = engine ? renderBoard(board, engine.piece) : EMPTY_BOARD;
+  const canStart = me?.isHost && game.roomStatus !== 'playing';
   const message = statusMessage(game, me);
 
   return (
@@ -53,18 +57,34 @@ const GameRoom = () => {
       {game.error && <div className="error">{game.error}</div>}
       <main className="room-main">
         <section className="player-area">
+          <div className="stats" data-testid="stats">
+            <span>Score <strong>{engine?.score ?? 0}</strong></span>
+            <span>Lines <strong>{engine?.lines ?? 0}</strong></span>
+            <span>Level <strong>{getLevel(engine?.lines ?? 0)}</strong></span>
+            <span>Mode <strong>{game.mode}</strong></span>
+          </div>
           <Board cells={cells} />
           {message && <div className="status">{message}</div>}
-          {me?.isHost && game.roomStatus !== 'playing' && (
-            <button type="button" onClick={() => dispatch(startGame())}>
-              {game.roomStatus === 'finished' ? 'Restart' : 'Start'}
-            </button>
+          {canStart && (
+            <div className="controls">
+              <select aria-label="Mode" value={game.mode} onChange={(e) => dispatch(modeSelected(e.target.value))}>
+                {MODES.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+              <button type="button" onClick={() => dispatch(startGame())}>
+                {game.roomStatus === 'finished' ? 'Restart' : 'Start'}
+              </button>
+            </div>
           )}
         </section>
         <aside className="opponents">
           {opponents.map((p) => (
             <Spectrum key={p.id} player={p} />
           ))}
+          <Highscores scores={game.highscores} />
         </aside>
       </main>
     </div>

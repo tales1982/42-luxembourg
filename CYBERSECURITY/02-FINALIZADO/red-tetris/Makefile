@@ -4,7 +4,7 @@ all: up
 
 up:
 	docker compose up --build -d app
-	@echo "Red Tetris: http://localhost:3000/sala1/seu_nome"
+	@echo "Red Tetris: http://localhost:3000/room1/your_name"
 
 down:
 	docker compose --profile dev --profile test down

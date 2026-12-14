@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   COLS, EMPTY, PENALTY, ROWS, addPenaltyLines, clearLines, createBoard, dropPosition, getCells,
-  getSpectrum, isValid, mergePiece, movePiece, renderBoard, rotatePiece,
+  getSpectrum, hideLocked, isValid, mergePiece, movePiece, renderBoard, rotatePiece,
 } from '../../src/shared/board.js';
 
 const T = { type: 'T', rotation: 0, x: 3, y: 0 };
@@ -82,5 +82,12 @@ describe('board', () => {
     const board = createBoard();
     expect(renderBoard(board, null)).toBe(board);
     expect(renderBoard(board, T)[0][4]).toBe('T');
+  });
+
+  it('hides locked blocks but keeps penalty lines', () => {
+    const board = createBoard().map((row, r) => (r === ROWS - 1 ? fullRow(PENALTY) : r === ROWS - 2 ? fullRow('Z') : row));
+    const hidden = hideLocked(board);
+    expect(hidden[ROWS - 1]).toEqual(fullRow(PENALTY));
+    expect(hidden[ROWS - 2]).toEqual(fullRow(EMPTY));
   });
 });

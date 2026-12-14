@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COLS, PENALTY, ROWS, createBoard, mergePiece } from '../../src/shared/board.js';
-import { addPieces, applyPenalty, createEngine, spawnNext, step } from '../../src/shared/engine.js';
+import { addPieces, applyPenalty, createEngine, getLevel, spawnNext, step, tickInterval } from '../../src/shared/engine.js';
 
 const piece = (type) => ({ type, x: type === 'O' ? 4 : 3, y: type === 'I' ? -1 : 0 });
 const pieces = (...types) => types.map(piece);
@@ -60,6 +60,27 @@ describe('engine', () => {
     expect(locked).toBe(true);
     expect(cleared).toBe(1);
     expect(state.board[ROWS - 1].every((c) => c === 0)).toBe(true);
+    expect(state.score).toBe(40);
+    expect(state.lines).toBe(1);
+  });
+
+  it('scores more for multiple lines and higher levels', () => {
+    const board = createBoard().map((row, r) => (r >= ROWS - 4 ? [...Array(COLS - 1).fill('Z'), 0] : row));
+    const start = { ...createEngine(pieces('I', 'T')), board, lines: 10 };
+    const vertical = { ...start, piece: { ...start.piece, rotation: 1, x: 7 } };
+    const { state, cleared } = step(vertical, 'drop');
+    expect(cleared).toBe(4);
+    expect(state.score).toBe(1200 * 2); // level 1
+    expect(state.lines).toBe(14);
+  });
+
+  it('speeds up gravity with level and mode', () => {
+    expect(getLevel(9)).toBe(0);
+    expect(getLevel(25)).toBe(2);
+    expect(tickInterval('classic', 0)).toBe(500);
+    expect(tickInterval('fast', 0)).toBe(250);
+    expect(tickInterval('invisible', 10)).toBe(425);
+    expect(tickInterval('classic', 1000)).toBe(80);
   });
 
   it('ignores actions when lost or without piece', () => {

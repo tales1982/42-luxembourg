@@ -1,6 +1,14 @@
 // Player-side game state machine, built only from pure functions.
-// state = { board, pieces, pieceIndex, piece, status: 'playing' | 'lost' }
+// state = { board, pieces, pieceIndex, piece, status: 'playing' | 'lost', score, lines }
 import { addPenaltyLines, clearLines, createBoard, dropPosition, isValid, mergePiece, movePiece, rotatePiece } from './board.js';
+
+// Game modes the host can pick: 'fast' doubles gravity, 'invisible' hides locked blocks.
+export const MODES = Object.freeze(['classic', 'fast', 'invisible']);
+const LINE_POINTS = [0, 40, 100, 300, 1200]; // classic scoring, multiplied by (level + 1)
+
+export const getLevel = (lines) => Math.floor(lines / 10);
+export const tickInterval = (mode, lines) =>
+  Math.max(80, Math.round((mode === 'fast' ? 250 : 500) * 0.85 ** getLevel(lines)));
 
 export const spawnNext = (state) => {
   const next = state.pieces[state.pieceIndex];
@@ -12,7 +20,7 @@ export const spawnNext = (state) => {
 };
 
 export const createEngine = (pieces = []) =>
-  spawnNext({ board: createBoard(), pieces, pieceIndex: 0, piece: null, status: 'playing' });
+  spawnNext({ board: createBoard(), pieces, pieceIndex: 0, piece: null, status: 'playing', score: 0, lines: 0 });
 
 // Appends pieces received from the server (ignored if `index` does not follow the queue).
 export const addPieces = (state, index, pieces) => {
@@ -25,7 +33,9 @@ const unchanged = (state) => ({ state, locked: false, cleared: 0 });
 
 const lock = (state, piece) => {
   const { board, cleared } = clearLines(mergePiece(state.board, piece));
-  return { state: spawnNext({ ...state, board, piece: null }), locked: true, cleared };
+  const score = state.score + LINE_POINTS[cleared] * (getLevel(state.lines) + 1);
+  const next = { ...state, board, piece: null, score, lines: state.lines + cleared };
+  return { state: spawnNext(next), locked: true, cleared };
 };
 
 const withPiece = (state, piece) => unchanged(piece ? { ...state, piece } : state);

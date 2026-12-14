@@ -34,6 +34,24 @@ máquina que roda o Docker.
 
 **Teclas:** ← → movem · ↑ gira · ↓ desce mais rápido · Espaço derruba a peça.
 
+### Bônus
+
+- **Pontuação:** linhas limpas de uma vez valem 40 / 100 / 300 / 1200 pontos,
+  multiplicados por (nível + 1). O nível sobe a cada 10 linhas. Score, linhas,
+  nível e modo aparecem acima do tabuleiro. O score dos adversários aparece no
+  espectro de cada um.
+- **Gravidade crescente:** a cada nível as peças caem 15% mais rápido (mínimo 80 ms).
+- **Modos de jogo:** antes do Start, o host escolhe o modo na lista ao lado do botão:
+  - `classic`: normal (500 ms por linha no nível 0);
+  - `fast`: gravidade dobrada (250 ms);
+  - `invisible`: as peças somem quando travam, só a peça que cai e as linhas
+    de penalidade ficam visíveis.
+- **Placar persistente (High scores):** ao fim de cada partida o servidor guarda
+  os 10 melhores scores (nome, score, modo, data) em `data/scores.json`. No
+  Docker esse arquivo fica no volume `scores`, então sobrevive a `make down` e
+  ao restart. `make clean` apaga o volume e zera o placar. Outro caminho:
+  variável `SCORES_FILE`.
+
 ### 3. Parar
 
 ```bash
@@ -49,7 +67,7 @@ make down
 | `make down` | Para e remove os containers |
 | `make test` | Roda lint, testes e cobertura dentro de um container |
 | `make dev`  | Modo desenvolvimento com recarga automática em `http://localhost:5173` |
-| `make clean`| Para tudo e apaga as imagens do projeto |
+| `make clean`| Para tudo e apaga as imagens do projeto e o placar salvo |
 | `make re`   | `clean` e depois `make`: reconstrói do zero |
 
 **Mudar a porta:** `PORT=8080 make` e abra `http://localhost:8080/sala1/tales`.
@@ -106,14 +124,16 @@ src/
     board.js    board: collision, move, rotate, merge, clear lines, penalty, spectrum
     engine.js   one player's game state machine (tick, move, lock, penalty)
     events.js   socket.io event names (protocol)
+    engine.js   also: scoring, levels, gravity speed, game modes
   server/    object-oriented (classes / prototypes)
     Player.js, Piece.js, Game.js   domain model
+    ScoreStore.js                   high scores saved to data/scores.json
     socket.js                       socket.io handlers
     app.js, index.js                Express HTTP + socket.io
   client/    React SPA + Redux Toolkit (no `this`)
     store/       slice, thunks (side effects -> socket), socket listeners
     hooks/       useInterval (gravity), useKeyboard
-    components/  Home, GameRoom, Board (CSS grid), Spectrum (flexbox)
+    components/  Home, GameRoom, Board (CSS grid), Spectrum (flexbox), Highscores
 tests/       Vitest
 ```
 
@@ -132,14 +152,16 @@ tests/       Vitest
 |---|---|---|---|
 | C → S | `room:join` | `{ room, name }` | Joins/creates the room. The first player becomes host. |
 | C → S | `room:leave` | — | Leaves the room (same as disconnecting). |
-| C → S | `game:start` | — | Host only: starts/restarts the round. |
+| C → S | `game:start` | `{ mode }` | Host only: starts/restarts the round (`classic`, `fast` or `invisible`). |
 | C → S | `pieces:request` | `{ index }` | Asks for the next pieces starting at `index`. |
 | C → S | `player:spectrum` | `{ spectrum: number[10] }` | Height of each column after a change. |
 | C → S | `player:lines` | `{ count }` | Lines cleared at once (2–4 → opponents get `count - 1`). |
+| C → S | `player:score` | `{ score }` | Player's current score (integer, never decreasing). |
 | C → S | `player:lost` | — | The player can no longer play. |
-| S → C | `room:state` | `{ name, status, winner, players[] }` | Room state (players, host, alive, spectrum). |
+| S → C | `room:state` | `{ name, status, mode, winner, players[] }` | Room state (players, host, alive, spectrum, score). |
 | S → C | `room:error` | `{ message }` | Error (invalid name, game in progress, not host...). |
-| S → C | `game:started` | `{ pieces[] }` | The first 14 pieces `{ type, x, y }`, the same for everyone. |
+| S → C | `game:started` | `{ pieces[], mode }` | The first 14 pieces `{ type, x, y }`, the same for everyone. |
 | S → C | `pieces` | `{ index, pieces[] }` | Reply to `pieces:request` (7 pieces). |
 | S → C | `penalty` | `{ lines }` | Add indestructible lines to the bottom. |
 | S → C | `game:over` | `{ winner }` | End of the round (`null` in solo). |
+| S → C | `highscores` | `[{ name, score, mode, date }]` | Top 10 ever. Sent on join and at the end of each round. |

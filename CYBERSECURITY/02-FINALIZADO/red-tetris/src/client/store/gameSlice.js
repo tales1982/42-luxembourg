@@ -10,22 +10,30 @@ export const initialState = {
   error: null,
   engine: null,
   pendingRequest: false,
+  mode: 'classic',
+  highscores: [],
 };
 
 const gameSlice = createSlice({
   name: 'game',
   initialState,
   reducers: {
-    joined: (state, { payload }) => ({ ...initialState, room: payload.room, playerName: payload.playerName }),
+    joined: (state, { payload }) => ({ ...initialState, highscores: state.highscores, room: payload.room, playerName: payload.playerName }),
     left: () => initialState,
-    roomStateReceived: (state, { payload }) => ({ ...state, players: payload.players, roomStatus: payload.status }),
+    roomStateReceived: (state, { payload }) => ({
+      ...state,
+      players: payload.players,
+      roomStatus: payload.status,
+      mode: payload.mode ?? state.mode,
+    }),
     errorReceived: (state, { payload }) => ({ ...state, error: payload }),
     gameStarted: (state, { payload }) => ({
       ...state,
       roomStatus: 'playing',
       winner: null,
       error: null,
-      engine: createEngine(payload),
+      engine: createEngine(payload.pieces),
+      mode: payload.mode ?? 'classic',
       pendingRequest: false,
     }),
     engineUpdated: (state, { payload }) => ({ ...state, engine: payload }),
@@ -36,6 +44,8 @@ const gameSlice = createSlice({
       engine: state.engine && addPieces(state.engine, payload.index, payload.pieces),
     }),
     gameOver: (state, { payload }) => ({ ...state, roomStatus: 'finished', winner: payload.winner }),
+    highscoresReceived: (state, { payload }) => ({ ...state, highscores: payload }),
+    modeSelected: (state, { payload }) => ({ ...state, mode: payload }),
   },
 });
 
@@ -49,6 +59,8 @@ export const {
   piecesRequested,
   piecesReceived,
   gameOver,
+  highscoresReceived,
+  modeSelected,
 } = gameSlice.actions;
 
 export const selectGame = (state) => state.game;

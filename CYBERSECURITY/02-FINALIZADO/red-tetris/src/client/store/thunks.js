@@ -15,8 +15,8 @@ export const leaveRoom = () => (dispatch, _getState, { socket }) => {
   dispatch(left());
 };
 
-export const startGame = () => (_dispatch, _getState, { socket }) => {
-  socket.emit(EVENTS.START);
+export const startGame = () => (_dispatch, getState, { socket }) => {
+  socket.emit(EVENTS.START, { mode: getState().game.mode });
 };
 
 // Stores a new engine state and tells the server what changed.
@@ -27,6 +27,7 @@ export const commitEngine =
     dispatch(engineUpdated(next));
     if (next.board !== prev.board) socket.emit(EVENTS.SPECTRUM, { spectrum: getSpectrum(next.board) });
     if (cleared > 1) socket.emit(EVENTS.LINES, { count: cleared });
+    if (next.score !== prev.score) socket.emit(EVENTS.SCORE, { score: next.score });
     if (prev.status === 'playing' && next.status === 'lost') socket.emit(EVENTS.LOST);
     if (next.status === 'playing' && !pendingRequest && next.pieces.length - next.pieceIndex < REFILL_THRESHOLD) {
       dispatch(piecesRequested());

@@ -2,10 +2,12 @@ import { COLS, ROWS } from '../shared/board.js';
 import { EVENTS } from '../shared/events.js';
 import Game from './Game.js';
 import Player from './Player.js';
+import ScoreStore from './ScoreStore.js';
 
 export const INITIAL_PIECES = 14;
 export const PIECES_BATCH = 7;
 const MAX_PIECE_INDEX = 100000;
+const MAX_SCORE = 100000000;
 const NAME_PATTERN = /^[\w-]{1,16}$/;
 
 const isValidSpectrum = (spectrum) =>
@@ -13,11 +15,14 @@ const isValidSpectrum = (spectrum) =>
   spectrum.length === COLS &&
   spectrum.every((h) => Number.isInteger(h) && h >= 0 && h <= ROWS);
 
-export const registerSocketHandlers = (io, games = new Map()) => {
+export const registerSocketHandlers = (io, games = new Map(), scores = new ScoreStore()) => {
   const broadcastState = (game) => io.to(game.name).emit(EVENTS.ROOM_STATE, game.toJSON());
 
   const endIfOver = (game) => {
-    if (game.checkEnd()) io.to(game.name).emit(EVENTS.GAME_OVER, { winner: game.winner });
+    if (!game.checkEnd()) return;
+    io.to(game.name).emit(EVENTS.GAME_OVER, { winner: game.winner });
+    const entries = game.getPlayers().map((p) => ({ name: p.name, score: p.score, mode: game.mode }));
+    io.to(game.name).emit(EVENTS.HIGHSCORES, scores.add(entries));
   };
 
   io.on('connection', (socket) => {
@@ -59,6 +64,7 @@ export const registerSocketHandlers = (io, games = new Map()) => {
       socket.join(room);
       current = { game, player };
       broadcastState(game);
+      socket.emit(EVENTS.HIGHSCORES, scores.top());
     });
 
     socket.on(EVENTS.LEAVE, leave);
@@ -66,13 +72,13 @@ export const registerSocketHandlers = (io, games = new Map()) => {
 
     socket.on(
       EVENTS.START,
-      inGame((game, player) => {
+      inGame((game, player, { mode }) => {
         try {
-          game.start(player.id);
+          game.start(player.id, mode);
         } catch (err) {
           return fail(err.message);
         }
-        io.to(game.name).emit(EVENTS.GAME_STARTED, { pieces: game.getPieces(0, INITIAL_PIECES) });
+        io.to(game.name).emit(EVENTS.GAME_STARTED, { pieces: game.getPieces(0, INITIAL_PIECES), mode: game.mode });
         broadcastState(game);
       }),
     );
@@ -99,6 +105,17 @@ export const registerSocketHandlers = (io, games = new Map()) => {
       inGame((game, player, { count }) => {
         if (game.status !== 'playing' || !player.alive || !Number.isInteger(count) || count < 2 || count > 4) return;
         game.opponentsOf(player.id).forEach((o) => io.to(o.id).emit(EVENTS.PENALTY, { lines: count - 1 }));
+      }),
+    );
+
+    // The score is computed by the client; the server only keeps it sane (integer, never decreasing).
+    socket.on(
+      EVENTS.SCORE,
+      inGame((game, player, { score }) => {
+        if (game.status !== 'playing' || !player.alive) return;
+        if (!Number.isInteger(score) || score < player.score || score > MAX_SCORE) return;
+        player.score = score;
+        broadcastState(game);
       }),
     );
 

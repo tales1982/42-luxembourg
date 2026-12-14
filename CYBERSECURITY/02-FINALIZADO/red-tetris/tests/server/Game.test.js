@@ -16,7 +16,7 @@ describe('Piece and Player', () => {
 
   it('creates a player with an empty spectrum', () => {
     const p = new Player('1', 'bob');
-    expect(p.toJSON()).toEqual({ id: '1', name: 'bob', isHost: false, alive: true, spectrum: Array(10).fill(0) });
+    expect(p.toJSON()).toEqual({ id: '1', name: 'bob', isHost: false, alive: true, spectrum: Array(10).fill(0), score: 0 });
   });
 });
 

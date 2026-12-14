@@ -6,6 +6,7 @@ const Spectrum = ({ player }) => (
       {player.name}
       {player.isHost ? ' (host)' : ''}
     </div>
+    <div className="spectrum-score">Score {player.score ?? 0}</div>
     <div className="spectrum-columns">
       {player.spectrum.map((height, c) => (
         <div key={c} className="spectrum-column">

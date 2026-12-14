@@ -2,10 +2,11 @@ import http from 'node:http';
 import path from 'node:path';
 import express from 'express';
 import { Server } from 'socket.io';
+import ScoreStore from './ScoreStore.js';
 import { registerSocketHandlers } from './socket.js';
 
 // Serves index.html, bundle.js and assets over HTTP, and the game over socket.io.
-export const createServer = ({ staticDir } = {}) => {
+export const createServer = ({ staticDir, scoresFile } = {}) => {
   const app = express();
   if (staticDir) {
     app.use(express.static(staticDir));
@@ -19,6 +20,6 @@ export const createServer = ({ staticDir } = {}) => {
   }
   const httpServer = http.createServer(app);
   const io = new Server(httpServer);
-  const games = registerSocketHandlers(io);
+  const games = registerSocketHandlers(io, new Map(), new ScoreStore(scoresFile));
   return { app, httpServer, io, games };
 };

@@ -10,10 +10,11 @@ export default class Player {
 
   reset() {
     this.alive = true;
+    this.score = 0;
     this.spectrum = Array(COLS).fill(0);
   }
 
   toJSON() {
-    return { id: this.id, name: this.name, isHost: this.isHost, alive: this.alive, spectrum: this.spectrum };
+    return { id: this.id, name: this.name, isHost: this.isHost, alive: this.alive, spectrum: this.spectrum, score: this.score };
   }
 }

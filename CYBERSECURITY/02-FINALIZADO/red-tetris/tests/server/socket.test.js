@@ -116,6 +116,35 @@ describe('socket protocol', () => {
     expect(server.games.has('r3')).toBe(false);
   });
 
+  it('tracks scores, game mode and saves high scores', async () => {
+    const alice = await join('r5', 'alice');
+    const started = once(alice, EVENTS.GAME_STARTED);
+    alice.emit(EVENTS.START, { mode: 'invisible' });
+    expect((await started).mode).toBe('invisible');
+
+    const scored = waitFor(alice, EVENTS.ROOM_STATE, (s) => s.players[0].score === 100);
+    alice.emit(EVENTS.SCORE, { score: 100 });
+    expect((await scored).mode).toBe('invisible');
+    alice.emit(EVENTS.SCORE, { score: 50 }); // never decreases
+    alice.emit(EVENTS.SCORE, { score: 'lots' });
+
+    const highscores = once(alice, EVENTS.HIGHSCORES);
+    alice.emit(EVENTS.LOST);
+    expect(await highscores).toMatchObject([{ name: 'alice', score: 100, mode: 'invisible' }]);
+
+    const bob = client();
+    const onJoin = once(bob, EVENTS.HIGHSCORES);
+    bob.emit(EVENTS.JOIN, { room: 'r6', name: 'bob' });
+    expect(await onJoin).toHaveLength(1);
+  });
+
+  it('falls back to classic for an unknown mode', async () => {
+    const alice = await join('r7', 'alice');
+    const started = once(alice, EVENTS.GAME_STARTED);
+    alice.emit(EVENTS.START, { mode: 'hacker' });
+    expect((await started).mode).toBe('classic');
+  });
+
   it('ignores invalid payloads', async () => {
     const alice = await join('r4', 'alice');
     alice.emit(EVENTS.PIECES_REQUEST, { index: 0 }); // not playing

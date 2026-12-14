@@ -5,7 +5,8 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../../src/client/App.jsx';
 import Board from '../../src/client/components/Board.jsx';
-import { TICK_MS } from '../../src/client/components/GameRoom.jsx';
+import Highscores from '../../src/client/components/Highscores.jsx';
+import { tickInterval } from '../../src/shared/engine.js';
 import Spectrum from '../../src/client/components/Spectrum.jsx';
 import { createAppStore } from '../../src/client/store/index.js';
 import { bindSocket } from '../../src/client/store/socketListeners.js';
@@ -47,6 +48,26 @@ describe('components', () => {
     expect(container.querySelector('.spectrum-fill').style.height).toBe('100%');
   });
 
+  it('renders high scores', () => {
+    render(<Highscores scores={[]} />);
+    expect(screen.getByText('No scores yet')).toBeTruthy();
+    render(<Highscores scores={[{ name: 'ann', score: 40, mode: 'fast', date: 'd' }]} />);
+    expect(screen.getByText('ann - 40 (fast)')).toBeTruthy();
+  });
+
+  it('lets the host pick a mode and hides locked blocks in invisible mode', () => {
+    const { socket, view } = renderApp('/r1/alice');
+    socket.fire(EVENTS.ROOM_STATE, { status: 'waiting', players: [player('alice', { isHost: true })] });
+    fireEvent.change(screen.getByLabelText('Mode'), { target: { value: 'invisible' } });
+    fireEvent.click(screen.getByText('Start'));
+    expect(socket.emit).toHaveBeenCalledWith(EVENTS.START, { mode: 'invisible' });
+    socket.fire(EVENTS.GAME_STARTED, { pieces: [{ type: 'O', x: 4, y: 0 }, { type: 'O', x: 4, y: 0 }], mode: 'invisible' });
+    fireEvent.keyDown(window, { key: ' ' });
+    // the dropped O is hidden, only the new falling O (4 cells) is shown
+    expect(view.container.querySelectorAll('.cell-O')).toHaveLength(4);
+    expect(screen.getByTestId('stats').textContent).toContain('invisible');
+  });
+
   it('home form navigates to the room', () => {
     const { socket } = renderApp('/');
     fireEvent.change(screen.getByPlaceholderText('Room'), { target: { value: 'r1' } });
@@ -63,14 +84,14 @@ describe('components', () => {
     socket.fire(EVENTS.ROOM_STATE, { status: 'waiting', players: [player('alice', { isHost: true }), player('bob')] });
     expect(screen.getByText('Press start when ready')).toBeTruthy();
     fireEvent.click(screen.getByText('Start'));
-    expect(socket.emit).toHaveBeenCalledWith(EVENTS.START);
+    expect(socket.emit).toHaveBeenCalledWith(EVENTS.START, { mode: 'classic' });
 
     socket.fire(EVENTS.GAME_STARTED, { pieces: [{ type: 'T', x: 3, y: 0 }, { type: 'O', x: 4, y: 0 }] });
     socket.fire(EVENTS.ROOM_STATE, { status: 'playing', players: [player('alice', { isHost: true }), player('bob')] });
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     fireEvent.keyDown(window, { key: 'a' });
     expect(store.getState().game.engine.piece.x).toBe(2);
-    act(() => vi.advanceTimersByTime(TICK_MS));
+    act(() => vi.advanceTimersByTime(tickInterval('classic', 0)));
     expect(store.getState().game.engine.piece.y).toBe(1);
 
     socket.fire(EVENTS.ROOM_ERROR, { message: 'oops' });

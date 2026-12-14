@@ -1,5 +1,5 @@
 services:
-  # Produção: docker compose up --build  ->  http://localhost:3000/sala1/tales
+  # Production: docker compose up --build  ->  http://localhost:3000/room1/alice
   app:
     build:
       context: .
@@ -7,10 +7,12 @@ services:
     image: red-tetris
     ports:
       - "${PORT:-3000}:3000"
+    volumes:
+      - scores:/app/data # high scores survive restarts
     restart: unless-stopped
 
-  # Desenvolvimento com hot reload: docker compose --profile dev up dev
-  #   -> http://localhost:5173/sala1/tales
+  # Development with hot reload: docker compose --profile dev up dev
+  #   -> http://localhost:5173/room1/alice
   dev:
     profiles: ["dev"]
     build:
@@ -25,7 +27,7 @@ services:
     environment:
       - CHOKIDAR_USEPOLLING=true
 
-  # Testes / lint: docker compose --profile test run --rm test
+  # Tests / lint: docker compose --profile test run --rm test
   test:
     profiles: ["test"]
     build:
@@ -35,3 +37,6 @@ services:
       - .:/app
       - /app/node_modules
     command: sh -c "npm run lint && npm run coverage"
+
+volumes:
+  scores:

@@ -38,9 +38,11 @@ describe('client store', () => {
     expect(selectMe(store.getState()).isHost).toBe(true);
     expect(selectOpponents(store.getState()).map((p) => p.name)).toEqual(['bob']);
     socket.fire(EVENTS.ROOM_ERROR, { message: 'boom' });
+    socket.fire(EVENTS.HIGHSCORES, [{ name: 'alice', score: 40, mode: 'classic', date: 'd' }]);
+    expect(game().highscores).toHaveLength(1);
     expect(game().error).toBe('boom');
     store.dispatch(startGame());
-    expect(socket.emit).toHaveBeenCalledWith(EVENTS.START);
+    expect(socket.emit).toHaveBeenCalledWith(EVENTS.START, { mode: 'classic' });
     store.dispatch(leaveRoom());
     expect(socket.emit).toHaveBeenCalledWith(EVENTS.LEAVE);
     expect(game().room).toBeNull();

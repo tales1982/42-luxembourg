@@ -42,3 +42,9 @@ input { padding: 8px; font-size: 1rem; }
 .spectrum-column { flex: 1; height: 100%; display: flex; align-items: flex-end; }
 .spectrum-fill { width: 100%; background: #e74c3c; }
 .spectrum-dead { opacity: 0.4; }
+
+.stats { display: flex; gap: 16px; }
+.controls { display: flex; gap: 8px; }
+select { padding: 8px; font-size: 1rem; }
+.highscores h2 { font-size: 1rem; margin: 0 0 4px; }
+.highscores ol { margin: 0; padding-left: 20px; }
