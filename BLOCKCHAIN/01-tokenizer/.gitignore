@@ -1,0 +1,22 @@
+# Segredos: chaves privadas, seed phrases, API keys
+.env
+.env.*
+!.env.example
+
+# Dependências e builds (Node / Hardhat / Truffle / Foundry)
+node_modules/
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+build/
+out/
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Notas locais
+jarvis.md

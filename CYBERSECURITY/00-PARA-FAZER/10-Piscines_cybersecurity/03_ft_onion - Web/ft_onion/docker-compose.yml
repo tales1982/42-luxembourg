@@ -1,5 +1,0 @@
-services:
-  ft_onion:
-    build: .
-    container_name: ft_onion
-    restart: unless-stopped

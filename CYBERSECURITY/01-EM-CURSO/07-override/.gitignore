@@ -1,0 +1,5 @@
+# VM images (too big / not ours to publish)
+*.ova
+*.iso
+*.vmdk
+*.crdownload
