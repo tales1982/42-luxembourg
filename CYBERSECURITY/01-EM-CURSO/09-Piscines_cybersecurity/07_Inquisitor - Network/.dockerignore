@@ -1,0 +1,4 @@
+# nao copiar artefatos de build do host (forca recompilacao limpa no container)
+*.o
+inquisitor
+tests/test_units

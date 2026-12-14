@@ -1,0 +1,19 @@
+# Objetos e binarios compilados (gerados por `make`)
+*.o
+05_Stockholm - Malware/stockholm
+06_Iron Dome - Malware/irondome
+07_Inquisitor - Network/inquisitor
+
+# Binarios de teste (gerados por `make test`)
+*/tests/test_units
+*/tests/test_entropy
+*/tests/test_pipeline
+*/tests/test_backup
+
+# Arquivos gerados em tempo de execucao
+02_ft_otp - OTP/ft_otp.key
+02_ft_otp - OTP/ft_otp_qr.png
+
+# Python
+__pycache__/
+*.pyc
