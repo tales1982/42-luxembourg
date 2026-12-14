@@ -1,0 +1,14 @@
+# SnowCrash — arquivos que NÃO devem ir para o repositório
+# O subject proíbe binários na pasta e exige que arquivos vindos da ISO
+# sejam baixados durante a avaliação, não versionados.
+
+# Arquivos da ISO do projeto (baixar na VM durante a avaliação)
+*.pcap
+
+# Binários / compilados
+out
+a.out
+*.o
+*.exe
+*.bin
+level00/resources/out
