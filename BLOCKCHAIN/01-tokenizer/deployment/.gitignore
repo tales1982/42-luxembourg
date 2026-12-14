@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Forge build output
+out/
+cache/
+
+# Local anvil runs (chain id 31337) are not proof of anything
+broadcast/*/31337/
+
+# Dependencies: reinstall with forge install (see README)
+lib/
+# Keep only the final run of each deployment script (earlier attempts and dry runs are noise)
+broadcast/**/run-[0-9]*.json
+broadcast/**/dry-run/

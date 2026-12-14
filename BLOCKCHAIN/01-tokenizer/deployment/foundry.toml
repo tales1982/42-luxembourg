@@ -1,0 +1,16 @@
+[profile.default]
+src = "script"     # required by forge; contracts come from ../code via the remapping below
+script = "script"  # deployment scripts
+test = "test"      # Solidity tests
+libs = ["lib"]     # forge-std and openzeppelin
+out = "out"
+remappings = [
+    "code/=../code/",   # allows import "code/Tales42.sol"
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+]
+
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
+
+[etherscan]
+sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 11155111 }
