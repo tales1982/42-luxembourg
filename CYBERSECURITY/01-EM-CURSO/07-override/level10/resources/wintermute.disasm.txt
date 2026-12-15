@@ -1,0 +1,562 @@
+
+wintermute:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <.init>:
+    1000:	f3 0f 1e fa          	endbr64
+    1004:	48 83 ec 08          	sub    $0x8,%rsp
+    1008:	48 8b 05 d9 2f 00 00 	mov    0x2fd9(%rip),%rax        # 3fe8 <socket@plt+0x2d58>
+    100f:	48 85 c0             	test   %rax,%rax
+    1012:	74 02                	je     1016 <__cxa_finalize@plt-0x14a>
+    1014:	ff d0                	call   *%rax
+    1016:	48 83 c4 08          	add    $0x8,%rsp
+    101a:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001020 <.plt>:
+    1020:	ff 35 0a 2f 00 00    	push   0x2f0a(%rip)        # 3f30 <socket@plt+0x2ca0>
+    1026:	ff 25 0c 2f 00 00    	jmp    *0x2f0c(%rip)        # 3f38 <socket@plt+0x2ca8>
+    102c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1030:	f3 0f 1e fa          	endbr64
+    1034:	68 00 00 00 00       	push   $0x0
+    1039:	e9 e2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    103e:	66 90                	xchg   %ax,%ax
+    1040:	f3 0f 1e fa          	endbr64
+    1044:	68 01 00 00 00       	push   $0x1
+    1049:	e9 d2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    104e:	66 90                	xchg   %ax,%ax
+    1050:	f3 0f 1e fa          	endbr64
+    1054:	68 02 00 00 00       	push   $0x2
+    1059:	e9 c2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    105e:	66 90                	xchg   %ax,%ax
+    1060:	f3 0f 1e fa          	endbr64
+    1064:	68 03 00 00 00       	push   $0x3
+    1069:	e9 b2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    106e:	66 90                	xchg   %ax,%ax
+    1070:	f3 0f 1e fa          	endbr64
+    1074:	68 04 00 00 00       	push   $0x4
+    1079:	e9 a2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    107e:	66 90                	xchg   %ax,%ax
+    1080:	f3 0f 1e fa          	endbr64
+    1084:	68 05 00 00 00       	push   $0x5
+    1089:	e9 92 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    108e:	66 90                	xchg   %ax,%ax
+    1090:	f3 0f 1e fa          	endbr64
+    1094:	68 06 00 00 00       	push   $0x6
+    1099:	e9 82 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    109e:	66 90                	xchg   %ax,%ax
+    10a0:	f3 0f 1e fa          	endbr64
+    10a4:	68 07 00 00 00       	push   $0x7
+    10a9:	e9 72 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    10ae:	66 90                	xchg   %ax,%ax
+    10b0:	f3 0f 1e fa          	endbr64
+    10b4:	68 08 00 00 00       	push   $0x8
+    10b9:	e9 62 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    10be:	66 90                	xchg   %ax,%ax
+    10c0:	f3 0f 1e fa          	endbr64
+    10c4:	68 09 00 00 00       	push   $0x9
+    10c9:	e9 52 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    10ce:	66 90                	xchg   %ax,%ax
+    10d0:	f3 0f 1e fa          	endbr64
+    10d4:	68 0a 00 00 00       	push   $0xa
+    10d9:	e9 42 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    10de:	66 90                	xchg   %ax,%ax
+    10e0:	f3 0f 1e fa          	endbr64
+    10e4:	68 0b 00 00 00       	push   $0xb
+    10e9:	e9 32 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    10ee:	66 90                	xchg   %ax,%ax
+    10f0:	f3 0f 1e fa          	endbr64
+    10f4:	68 0c 00 00 00       	push   $0xc
+    10f9:	e9 22 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    10fe:	66 90                	xchg   %ax,%ax
+    1100:	f3 0f 1e fa          	endbr64
+    1104:	68 0d 00 00 00       	push   $0xd
+    1109:	e9 12 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    110e:	66 90                	xchg   %ax,%ax
+    1110:	f3 0f 1e fa          	endbr64
+    1114:	68 0e 00 00 00       	push   $0xe
+    1119:	e9 02 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    111e:	66 90                	xchg   %ax,%ax
+    1120:	f3 0f 1e fa          	endbr64
+    1124:	68 0f 00 00 00       	push   $0xf
+    1129:	e9 f2 fe ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    112e:	66 90                	xchg   %ax,%ax
+    1130:	f3 0f 1e fa          	endbr64
+    1134:	68 10 00 00 00       	push   $0x10
+    1139:	e9 e2 fe ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    113e:	66 90                	xchg   %ax,%ax
+    1140:	f3 0f 1e fa          	endbr64
+    1144:	68 11 00 00 00       	push   $0x11
+    1149:	e9 d2 fe ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    114e:	66 90                	xchg   %ax,%ax
+    1150:	f3 0f 1e fa          	endbr64
+    1154:	68 12 00 00 00       	push   $0x12
+    1159:	e9 c2 fe ff ff       	jmp    1020 <__cxa_finalize@plt-0x140>
+    115e:	66 90                	xchg   %ax,%ax
+
+Disassembly of section .plt.got:
+
+0000000000001160 <__cxa_finalize@plt>:
+    1160:	f3 0f 1e fa          	endbr64
+    1164:	ff 25 8e 2e 00 00    	jmp    *0x2e8e(%rip)        # 3ff8 <socket@plt+0x2d68>
+    116a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+Disassembly of section .plt.sec:
+
+0000000000001170 <free@plt>:
+    1170:	f3 0f 1e fa          	endbr64
+    1174:	ff 25 c6 2d 00 00    	jmp    *0x2dc6(%rip)        # 3f40 <socket@plt+0x2cb0>
+    117a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001180 <_exit@plt>:
+    1180:	f3 0f 1e fa          	endbr64
+    1184:	ff 25 be 2d 00 00    	jmp    *0x2dbe(%rip)        # 3f48 <socket@plt+0x2cb8>
+    118a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001190 <setsockopt@plt>:
+    1190:	f3 0f 1e fa          	endbr64
+    1194:	ff 25 b6 2d 00 00    	jmp    *0x2db6(%rip)        # 3f50 <socket@plt+0x2cc0>
+    119a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000000000011a0 <write@plt>:
+    11a0:	f3 0f 1e fa          	endbr64
+    11a4:	ff 25 ae 2d 00 00    	jmp    *0x2dae(%rip)        # 3f58 <socket@plt+0x2cc8>
+    11aa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000000000011b0 <strlen@plt>:
+    11b0:	f3 0f 1e fa          	endbr64
+    11b4:	ff 25 a6 2d 00 00    	jmp    *0x2da6(%rip)        # 3f60 <socket@plt+0x2cd0>
+    11ba:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000000000011c0 <__stack_chk_fail@plt>:
+    11c0:	f3 0f 1e fa          	endbr64
+    11c4:	ff 25 9e 2d 00 00    	jmp    *0x2d9e(%rip)        # 3f68 <socket@plt+0x2cd8>
+    11ca:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000000000011d0 <system@plt>:
+    11d0:	f3 0f 1e fa          	endbr64
+    11d4:	ff 25 96 2d 00 00    	jmp    *0x2d96(%rip)        # 3f70 <socket@plt+0x2ce0>
+    11da:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000000000011e0 <dup2@plt>:
+    11e0:	f3 0f 1e fa          	endbr64
+    11e4:	ff 25 8e 2d 00 00    	jmp    *0x2d8e(%rip)        # 3f78 <socket@plt+0x2ce8>
+    11ea:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+00000000000011f0 <alarm@plt>:
+    11f0:	f3 0f 1e fa          	endbr64
+    11f4:	ff 25 86 2d 00 00    	jmp    *0x2d86(%rip)        # 3f80 <socket@plt+0x2cf0>
+    11fa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001200 <close@plt>:
+    1200:	f3 0f 1e fa          	endbr64
+    1204:	ff 25 7e 2d 00 00    	jmp    *0x2d7e(%rip)        # 3f88 <socket@plt+0x2cf8>
+    120a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001210 <read@plt>:
+    1210:	f3 0f 1e fa          	endbr64
+    1214:	ff 25 76 2d 00 00    	jmp    *0x2d76(%rip)        # 3f90 <socket@plt+0x2d00>
+    121a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001220 <signal@plt>:
+    1220:	f3 0f 1e fa          	endbr64
+    1224:	ff 25 6e 2d 00 00    	jmp    *0x2d6e(%rip)        # 3f98 <socket@plt+0x2d08>
+    122a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001230 <strtol@plt>:
+    1230:	f3 0f 1e fa          	endbr64
+    1234:	ff 25 66 2d 00 00    	jmp    *0x2d66(%rip)        # 3fa0 <socket@plt+0x2d10>
+    123a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001240 <malloc@plt>:
+    1240:	f3 0f 1e fa          	endbr64
+    1244:	ff 25 5e 2d 00 00    	jmp    *0x2d5e(%rip)        # 3fa8 <socket@plt+0x2d18>
+    124a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001250 <listen@plt>:
+    1250:	f3 0f 1e fa          	endbr64
+    1254:	ff 25 56 2d 00 00    	jmp    *0x2d56(%rip)        # 3fb0 <socket@plt+0x2d20>
+    125a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001260 <bind@plt>:
+    1260:	f3 0f 1e fa          	endbr64
+    1264:	ff 25 4e 2d 00 00    	jmp    *0x2d4e(%rip)        # 3fb8 <socket@plt+0x2d28>
+    126a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001270 <accept@plt>:
+    1270:	f3 0f 1e fa          	endbr64
+    1274:	ff 25 46 2d 00 00    	jmp    *0x2d46(%rip)        # 3fc0 <socket@plt+0x2d30>
+    127a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001280 <fork@plt>:
+    1280:	f3 0f 1e fa          	endbr64
+    1284:	ff 25 3e 2d 00 00    	jmp    *0x2d3e(%rip)        # 3fc8 <socket@plt+0x2d38>
+    128a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000001290 <socket@plt>:
+    1290:	f3 0f 1e fa          	endbr64
+    1294:	ff 25 36 2d 00 00    	jmp    *0x2d36(%rip)        # 3fd0 <socket@plt+0x2d40>
+    129a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+Disassembly of section .text:
+
+00000000000012a0 <.text>:
+    12a0:	f3 0f 1e fa          	endbr64
+    12a4:	31 ed                	xor    %ebp,%ebp
+    12a6:	49 89 d1             	mov    %rdx,%r9
+    12a9:	5e                   	pop    %rsi
+    12aa:	48 89 e2             	mov    %rsp,%rdx
+    12ad:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+    12b1:	50                   	push   %rax
+    12b2:	54                   	push   %rsp
+    12b3:	45 31 c0             	xor    %r8d,%r8d
+    12b6:	31 c9                	xor    %ecx,%ecx
+    12b8:	48 8d 3d 3c 02 00 00 	lea    0x23c(%rip),%rdi        # 14fb <socket@plt+0x26b>
+    12bf:	ff 15 13 2d 00 00    	call   *0x2d13(%rip)        # 3fd8 <socket@plt+0x2d48>
+    12c5:	f4                   	hlt
+    12c6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    12cd:	00 00 00 
+    12d0:	48 8d 3d 39 2d 00 00 	lea    0x2d39(%rip),%rdi        # 4010 <socket@plt+0x2d80>
+    12d7:	48 8d 05 32 2d 00 00 	lea    0x2d32(%rip),%rax        # 4010 <socket@plt+0x2d80>
+    12de:	48 39 f8             	cmp    %rdi,%rax
+    12e1:	74 15                	je     12f8 <socket@plt+0x68>
+    12e3:	48 8b 05 f6 2c 00 00 	mov    0x2cf6(%rip),%rax        # 3fe0 <socket@plt+0x2d50>
+    12ea:	48 85 c0             	test   %rax,%rax
+    12ed:	74 09                	je     12f8 <socket@plt+0x68>
+    12ef:	ff e0                	jmp    *%rax
+    12f1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    12f8:	c3                   	ret
+    12f9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1300:	48 8d 3d 09 2d 00 00 	lea    0x2d09(%rip),%rdi        # 4010 <socket@plt+0x2d80>
+    1307:	48 8d 35 02 2d 00 00 	lea    0x2d02(%rip),%rsi        # 4010 <socket@plt+0x2d80>
+    130e:	48 29 fe             	sub    %rdi,%rsi
+    1311:	48 89 f0             	mov    %rsi,%rax
+    1314:	48 c1 ee 3f          	shr    $0x3f,%rsi
+    1318:	48 c1 f8 03          	sar    $0x3,%rax
+    131c:	48 01 c6             	add    %rax,%rsi
+    131f:	48 d1 fe             	sar    $1,%rsi
+    1322:	74 14                	je     1338 <socket@plt+0xa8>
+    1324:	48 8b 05 c5 2c 00 00 	mov    0x2cc5(%rip),%rax        # 3ff0 <socket@plt+0x2d60>
+    132b:	48 85 c0             	test   %rax,%rax
+    132e:	74 08                	je     1338 <socket@plt+0xa8>
+    1330:	ff e0                	jmp    *%rax
+    1332:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1338:	c3                   	ret
+    1339:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1340:	f3 0f 1e fa          	endbr64
+    1344:	80 3d d5 2c 00 00 00 	cmpb   $0x0,0x2cd5(%rip)        # 4020 <socket@plt+0x2d90>
+    134b:	75 2b                	jne    1378 <socket@plt+0xe8>
+    134d:	55                   	push   %rbp
+    134e:	48 83 3d a2 2c 00 00 	cmpq   $0x0,0x2ca2(%rip)        # 3ff8 <socket@plt+0x2d68>
+    1355:	00 
+    1356:	48 89 e5             	mov    %rsp,%rbp
+    1359:	74 0c                	je     1367 <socket@plt+0xd7>
+    135b:	48 8b 3d a6 2c 00 00 	mov    0x2ca6(%rip),%rdi        # 4008 <socket@plt+0x2d78>
+    1362:	e8 f9 fd ff ff       	call   1160 <__cxa_finalize@plt>
+    1367:	e8 64 ff ff ff       	call   12d0 <socket@plt+0x40>
+    136c:	c6 05 ad 2c 00 00 01 	movb   $0x1,0x2cad(%rip)        # 4020 <socket@plt+0x2d90>
+    1373:	5d                   	pop    %rbp
+    1374:	c3                   	ret
+    1375:	0f 1f 00             	nopl   (%rax)
+    1378:	c3                   	ret
+    1379:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1380:	f3 0f 1e fa          	endbr64
+    1384:	e9 77 ff ff ff       	jmp    1300 <socket@plt+0x70>
+    1389:	f3 0f 1e fa          	endbr64
+    138d:	48 83 ec 18          	sub    $0x18,%rsp
+    1391:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    1398:	00 00 
+    139a:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    139f:	31 c0                	xor    %eax,%eax
+    13a1:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    13a6:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+    13ad:	00 00 
+    13af:	75 05                	jne    13b6 <socket@plt+0x126>
+    13b1:	48 83 c4 18          	add    $0x18,%rsp
+    13b5:	c3                   	ret
+    13b6:	e8 05 fe ff ff       	call   11c0 <__stack_chk_fail@plt>
+    13bb:	f3 0f 1e fa          	endbr64
+    13bf:	48 83 ec 18          	sub    $0x18,%rsp
+    13c3:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    13ca:	00 00 
+    13cc:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    13d1:	31 c0                	xor    %eax,%eax
+    13d3:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    13d8:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+    13df:	00 00 
+    13e1:	75 05                	jne    13e8 <socket@plt+0x158>
+    13e3:	48 83 c4 18          	add    $0x18,%rsp
+    13e7:	c3                   	ret
+    13e8:	e8 d3 fd ff ff       	call   11c0 <__stack_chk_fail@plt>
+    13ed:	f3 0f 1e fa          	endbr64
+    13f1:	50                   	push   %rax
+    13f2:	58                   	pop    %rax
+    13f3:	48 83 ec 18          	sub    $0x18,%rsp
+    13f7:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    13fe:	00 00 
+    1400:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    1405:	31 c0                	xor    %eax,%eax
+    1407:	bf 01 00 00 00       	mov    $0x1,%edi
+    140c:	e8 6f fd ff ff       	call   1180 <_exit@plt>
+    1411:	48 83 ec 38          	sub    $0x38,%rsp
+    1415:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    141c:	00 00 
+    141e:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    1423:	31 c0                	xor    %eax,%eax
+    1425:	48 89 e6             	mov    %rsp,%rsi
+    1428:	ba 1f 00 00 00       	mov    $0x1f,%edx
+    142d:	e8 de fd ff ff       	call   1210 <read@plt>
+    1432:	48 85 c0             	test   %rax,%rax
+    1435:	7e 2b                	jle    1462 <socket@plt+0x1d2>
+    1437:	c6 04 04 00          	movb   $0x0,(%rsp,%rax,1)
+    143b:	48 89 e7             	mov    %rsp,%rdi
+    143e:	ba 00 00 00 00       	mov    $0x0,%edx
+    1443:	be 00 00 00 00       	mov    $0x0,%esi
+    1448:	e8 e3 fd ff ff       	call   1230 <strtol@plt>
+    144d:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    1452:	64 48 2b 14 25 28 00 	sub    %fs:0x28,%rdx
+    1459:	00 00 
+    145b:	75 0f                	jne    146c <socket@plt+0x1dc>
+    145d:	48 83 c4 38          	add    $0x38,%rsp
+    1461:	c3                   	ret
+    1462:	bf 00 00 00 00       	mov    $0x0,%edi
+    1467:	e8 14 fd ff ff       	call   1180 <_exit@plt>
+    146c:	e8 4f fd ff ff       	call   11c0 <__stack_chk_fail@plt>
+    1471:	55                   	push   %rbp
+    1472:	53                   	push   %rbx
+    1473:	48 83 ec 18          	sub    $0x18,%rsp
+    1477:	89 fd                	mov    %edi,%ebp
+    1479:	48 89 f3             	mov    %rsi,%rbx
+    147c:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    1483:	00 00 
+    1485:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    148a:	31 c0                	xor    %eax,%eax
+    148c:	48 89 f7             	mov    %rsi,%rdi
+    148f:	e8 1c fd ff ff       	call   11b0 <strlen@plt>
+    1494:	48 89 c2             	mov    %rax,%rdx
+    1497:	48 89 de             	mov    %rbx,%rsi
+    149a:	89 ef                	mov    %ebp,%edi
+    149c:	e8 ff fc ff ff       	call   11a0 <write@plt>
+    14a1:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    14a6:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+    14ad:	00 00 
+    14af:	75 07                	jne    14b8 <socket@plt+0x228>
+    14b1:	48 83 c4 18          	add    $0x18,%rsp
+    14b5:	5b                   	pop    %rbx
+    14b6:	5d                   	pop    %rbp
+    14b7:	c3                   	ret
+    14b8:	e8 03 fd ff ff       	call   11c0 <__stack_chk_fail@plt>
+    14bd:	f3 0f 1e fa          	endbr64
+    14c1:	48 83 ec 18          	sub    $0x18,%rsp
+    14c5:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    14cc:	00 00 
+    14ce:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    14d3:	31 c0                	xor    %eax,%eax
+    14d5:	48 8d 3d 28 0b 00 00 	lea    0xb28(%rip),%rdi        # 2004 <socket@plt+0xd74>
+    14dc:	e8 ef fc ff ff       	call   11d0 <system@plt>
+    14e1:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    14e6:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+    14ed:	00 00 
+    14ef:	75 05                	jne    14f6 <socket@plt+0x266>
+    14f1:	48 83 c4 18          	add    $0x18,%rsp
+    14f5:	c3                   	ret
+    14f6:	e8 c5 fc ff ff       	call   11c0 <__stack_chk_fail@plt>
+    14fb:	f3 0f 1e fa          	endbr64
+    14ff:	41 56                	push   %r14
+    1501:	41 55                	push   %r13
+    1503:	41 54                	push   %r12
+    1505:	55                   	push   %rbp
+    1506:	53                   	push   %rbx
+    1507:	48 83 ec 30          	sub    $0x30,%rsp
+    150b:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    1512:	00 00 
+    1514:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    1519:	31 c0                	xor    %eax,%eax
+    151b:	be 01 00 00 00       	mov    $0x1,%esi
+    1520:	bf 11 00 00 00       	mov    $0x11,%edi
+    1525:	e8 f6 fc ff ff       	call   1220 <signal@plt>
+    152a:	c7 44 24 08 01 00 00 	movl   $0x1,0x8(%rsp)
+    1531:	00 
+    1532:	c7 44 24 0c 10 00 00 	movl   $0x10,0xc(%rsp)
+    1539:	00 
+    153a:	ba 00 00 00 00       	mov    $0x0,%edx
+    153f:	be 01 00 00 00       	mov    $0x1,%esi
+    1544:	bf 02 00 00 00       	mov    $0x2,%edi
+    1549:	e8 42 fd ff ff       	call   1290 <socket@plt>
+    154e:	89 c5                	mov    %eax,%ebp
+    1550:	48 8d 4c 24 08       	lea    0x8(%rsp),%rcx
+    1555:	41 b8 04 00 00 00    	mov    $0x4,%r8d
+    155b:	ba 02 00 00 00       	mov    $0x2,%edx
+    1560:	be 01 00 00 00       	mov    $0x1,%esi
+    1565:	89 c7                	mov    %eax,%edi
+    1567:	e8 24 fc ff ff       	call   1190 <setsockopt@plt>
+    156c:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
+    1571:	48 c7 44 24 14 00 00 	movq   $0x0,0x14(%rsp)
+    1578:	00 00 
+    157a:	c7 44 24 1c 00 00 00 	movl   $0x0,0x1c(%rsp)
+    1581:	00 
+    1582:	66 c7 44 24 10 02 00 	movw   $0x2,0x10(%rsp)
+    1589:	66 c7 44 24 12 10 95 	movw   $0x9510,0x12(%rsp)
+    1590:	ba 10 00 00 00       	mov    $0x10,%edx
+    1595:	89 ef                	mov    %ebp,%edi
+    1597:	e8 c4 fc ff ff       	call   1260 <bind@plt>
+    159c:	be 08 00 00 00       	mov    $0x8,%esi
+    15a1:	89 ef                	mov    %ebp,%edi
+    15a3:	e8 a8 fc ff ff       	call   1250 <listen@plt>
+    15a8:	4c 8d 64 24 0c       	lea    0xc(%rsp),%r12
+    15ad:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
+    15b2:	4c 89 e2             	mov    %r12,%rdx
+    15b5:	89 ef                	mov    %ebp,%edi
+    15b7:	e8 b4 fc ff ff       	call   1270 <accept@plt>
+    15bc:	89 c3                	mov    %eax,%ebx
+    15be:	85 c0                	test   %eax,%eax
+    15c0:	78 eb                	js     15ad <socket@plt+0x31d>
+    15c2:	e8 b9 fc ff ff       	call   1280 <fork@plt>
+    15c7:	85 c0                	test   %eax,%eax
+    15c9:	74 09                	je     15d4 <socket@plt+0x344>
+    15cb:	89 df                	mov    %ebx,%edi
+    15cd:	e8 2e fc ff ff       	call   1200 <close@plt>
+    15d2:	eb d9                	jmp    15ad <socket@plt+0x31d>
+    15d4:	89 ef                	mov    %ebp,%edi
+    15d6:	e8 25 fc ff ff       	call   1200 <close@plt>
+    15db:	be 00 00 00 00       	mov    $0x0,%esi
+    15e0:	89 df                	mov    %ebx,%edi
+    15e2:	e8 f9 fb ff ff       	call   11e0 <dup2@plt>
+    15e7:	be 01 00 00 00       	mov    $0x1,%esi
+    15ec:	89 df                	mov    %ebx,%edi
+    15ee:	e8 ed fb ff ff       	call   11e0 <dup2@plt>
+    15f3:	48 8d 35 f3 fd ff ff 	lea    -0x20d(%rip),%rsi        # 13ed <socket@plt+0x15d>
+    15fa:	bf 0e 00 00 00       	mov    $0xe,%edi
+    15ff:	e8 1c fc ff ff       	call   1220 <signal@plt>
+    1604:	bf 78 00 00 00       	mov    $0x78,%edi
+    1609:	e8 e2 fb ff ff       	call   11f0 <alarm@plt>
+    160e:	48 8d 05 a6 fd ff ff 	lea    -0x25a(%rip),%rax        # 13bb <socket@plt+0x12b>
+    1615:	48 89 05 24 2a 00 00 	mov    %rax,0x2a24(%rip)        # 4040 <socket@plt+0x2db0>
+    161c:	48 8d 35 1d 0a 00 00 	lea    0xa1d(%rip),%rsi        # 2040 <socket@plt+0xdb0>
+    1623:	89 df                	mov    %ebx,%edi
+    1625:	e8 47 fe ff ff       	call   1471 <socket@plt+0x1e1>
+    162a:	48 8d 35 47 0a 00 00 	lea    0xa47(%rip),%rsi        # 2078 <socket@plt+0xde8>
+    1631:	89 df                	mov    %ebx,%edi
+    1633:	e8 39 fe ff ff       	call   1471 <socket@plt+0x1e1>
+    1638:	4c 8d 25 61 0a 00 00 	lea    0xa61(%rip),%r12        # 20a0 <socket@plt+0xe10>
+    163f:	48 8d 2d 96 0a 00 00 	lea    0xa96(%rip),%rbp        # 20dc <socket@plt+0xe4c>
+    1646:	4c 89 e6             	mov    %r12,%rsi
+    1649:	89 df                	mov    %ebx,%edi
+    164b:	e8 21 fe ff ff       	call   1471 <socket@plt+0x1e1>
+    1650:	89 df                	mov    %ebx,%edi
+    1652:	e8 ba fd ff ff       	call   1411 <socket@plt+0x181>
+    1657:	48 83 f8 05          	cmp    $0x5,%rax
+    165b:	0f 87 b7 01 00 00    	ja     1818 <socket@plt+0x588>
+    1661:	48 63 44 85 00       	movslq 0x0(%rbp,%rax,4),%rax
+    1666:	48 01 e8             	add    %rbp,%rax
+    1669:	3e ff e0             	notrack jmp *%rax
+    166c:	48 8d 35 99 09 00 00 	lea    0x999(%rip),%rsi        # 200c <socket@plt+0xd7c>
+    1673:	89 df                	mov    %ebx,%edi
+    1675:	e8 f7 fd ff ff       	call   1471 <socket@plt+0x1e1>
+    167a:	89 df                	mov    %ebx,%edi
+    167c:	e8 90 fd ff ff       	call   1411 <socket@plt+0x181>
+    1681:	49 89 c5             	mov    %rax,%r13
+    1684:	48 83 f8 0f          	cmp    $0xf,%rax
+    1688:	77 bc                	ja     1646 <socket@plt+0x3b6>
+    168a:	bf 30 00 00 00       	mov    $0x30,%edi
+    168f:	e8 ac fb ff ff       	call   1240 <malloc@plt>
+    1694:	48 8d 15 c5 29 00 00 	lea    0x29c5(%rip),%rdx        # 4060 <socket@plt+0x2dd0>
+    169b:	4a 89 04 ea          	mov    %rax,(%rdx,%r13,8)
+    169f:	48 8d 0d e3 fc ff ff 	lea    -0x31d(%rip),%rcx        # 1389 <socket@plt+0xf9>
+    16a6:	48 89 08             	mov    %rcx,(%rax)
+    16a9:	8b 15 99 29 00 00    	mov    0x2999(%rip),%edx        # 4048 <socket@plt+0x2db8>
+    16af:	8d 4a 01             	lea    0x1(%rdx),%ecx
+    16b2:	89 0d 90 29 00 00    	mov    %ecx,0x2990(%rip)        # 4048 <socket@plt+0x2db8>
+    16b8:	89 d1                	mov    %edx,%ecx
+    16ba:	48 89 48 08          	mov    %rcx,0x8(%rax)
+    16be:	48 8d 50 10          	lea    0x10(%rax),%rdx
+    16c2:	b9 08 00 00 00       	mov    $0x8,%ecx
+    16c7:	b8 00 00 00 00       	mov    $0x0,%eax
+    16cc:	48 89 d7             	mov    %rdx,%rdi
+    16cf:	f3 ab                	rep stos %eax,(%rdi)
+    16d1:	48 8d 35 3b 09 00 00 	lea    0x93b(%rip),%rsi        # 2013 <socket@plt+0xd83>
+    16d8:	89 df                	mov    %ebx,%edi
+    16da:	e8 92 fd ff ff       	call   1471 <socket@plt+0x1e1>
+    16df:	e9 62 ff ff ff       	jmp    1646 <socket@plt+0x3b6>
+    16e4:	48 8d 35 21 09 00 00 	lea    0x921(%rip),%rsi        # 200c <socket@plt+0xd7c>
+    16eb:	89 df                	mov    %ebx,%edi
+    16ed:	e8 7f fd ff ff       	call   1471 <socket@plt+0x1e1>
+    16f2:	89 df                	mov    %ebx,%edi
+    16f4:	e8 18 fd ff ff       	call   1411 <socket@plt+0x181>
+    16f9:	48 83 f8 0f          	cmp    $0xf,%rax
+    16fd:	0f 87 43 ff ff ff    	ja     1646 <socket@plt+0x3b6>
+    1703:	48 8d 15 56 29 00 00 	lea    0x2956(%rip),%rdx        # 4060 <socket@plt+0x2dd0>
+    170a:	48 8b 3c c2          	mov    (%rdx,%rax,8),%rdi
+    170e:	48 85 ff             	test   %rdi,%rdi
+    1711:	0f 84 2f ff ff ff    	je     1646 <socket@plt+0x3b6>
+    1717:	e8 54 fa ff ff       	call   1170 <free@plt>
+    171c:	e9 25 ff ff ff       	jmp    1646 <socket@plt+0x3b6>
+    1721:	48 8d 35 e4 08 00 00 	lea    0x8e4(%rip),%rsi        # 200c <socket@plt+0xd7c>
+    1728:	89 df                	mov    %ebx,%edi
+    172a:	e8 42 fd ff ff       	call   1471 <socket@plt+0x1e1>
+    172f:	89 df                	mov    %ebx,%edi
+    1731:	e8 db fc ff ff       	call   1411 <socket@plt+0x181>
+    1736:	49 89 c5             	mov    %rax,%r13
+    1739:	48 83 f8 0f          	cmp    $0xf,%rax
+    173d:	0f 87 03 ff ff ff    	ja     1646 <socket@plt+0x3b6>
+    1743:	48 8d 05 16 29 00 00 	lea    0x2916(%rip),%rax        # 4060 <socket@plt+0x2dd0>
+    174a:	4a 83 3c e8 00       	cmpq   $0x0,(%rax,%r13,8)
+    174f:	0f 84 f1 fe ff ff    	je     1646 <socket@plt+0x3b6>
+    1755:	48 8d 35 cc 08 00 00 	lea    0x8cc(%rip),%rsi        # 2028 <socket@plt+0xd98>
+    175c:	89 df                	mov    %ebx,%edi
+    175e:	e8 0e fd ff ff       	call   1471 <socket@plt+0x1e1>
+    1763:	89 df                	mov    %ebx,%edi
+    1765:	e8 a7 fc ff ff       	call   1411 <socket@plt+0x181>
+    176a:	49 89 c6             	mov    %rax,%r14
+    176d:	48 8d 35 ba 08 00 00 	lea    0x8ba(%rip),%rsi        # 202e <socket@plt+0xd9e>
+    1774:	89 df                	mov    %ebx,%edi
+    1776:	e8 f6 fc ff ff       	call   1471 <socket@plt+0x1e1>
+    177b:	b8 30 00 00 00       	mov    $0x30,%eax
+    1780:	49 39 c6             	cmp    %rax,%r14
+    1783:	49 0f 4e c6          	cmovle %r14,%rax
+    1787:	48 89 c2             	mov    %rax,%rdx
+    178a:	48 8d 05 cf 28 00 00 	lea    0x28cf(%rip),%rax        # 4060 <socket@plt+0x2dd0>
+    1791:	4a 8b 34 e8          	mov    (%rax,%r13,8),%rsi
+    1795:	89 df                	mov    %ebx,%edi
+    1797:	e8 74 fa ff ff       	call   1210 <read@plt>
+    179c:	e9 a5 fe ff ff       	jmp    1646 <socket@plt+0x3b6>
+    17a1:	48 8d 35 64 08 00 00 	lea    0x864(%rip),%rsi        # 200c <socket@plt+0xd7c>
+    17a8:	89 df                	mov    %ebx,%edi
+    17aa:	e8 c2 fc ff ff       	call   1471 <socket@plt+0x1e1>
+    17af:	89 df                	mov    %ebx,%edi
+    17b1:	e8 5b fc ff ff       	call   1411 <socket@plt+0x181>
+    17b6:	49 89 c5             	mov    %rax,%r13
+    17b9:	48 83 f8 0f          	cmp    $0xf,%rax
+    17bd:	0f 87 83 fe ff ff    	ja     1646 <socket@plt+0x3b6>
+    17c3:	48 8d 05 96 28 00 00 	lea    0x2896(%rip),%rax        # 4060 <socket@plt+0x2dd0>
+    17ca:	4a 83 3c e8 00       	cmpq   $0x0,(%rax,%r13,8)
+    17cf:	0f 84 71 fe ff ff    	je     1646 <socket@plt+0x3b6>
+    17d5:	48 8d 35 59 08 00 00 	lea    0x859(%rip),%rsi        # 2035 <socket@plt+0xda5>
+    17dc:	89 df                	mov    %ebx,%edi
+    17de:	e8 8e fc ff ff       	call   1471 <socket@plt+0x1e1>
+    17e3:	48 8d 05 76 28 00 00 	lea    0x2876(%rip),%rax        # 4060 <socket@plt+0x2dd0>
+    17ea:	4a 8b 34 e8          	mov    (%rax,%r13,8),%rsi
+    17ee:	ba 30 00 00 00       	mov    $0x30,%edx
+    17f3:	89 df                	mov    %ebx,%edi
+    17f5:	e8 a6 f9 ff ff       	call   11a0 <write@plt>
+    17fa:	48 8d 35 25 08 00 00 	lea    0x825(%rip),%rsi        # 2026 <socket@plt+0xd96>
+    1801:	89 df                	mov    %ebx,%edi
+    1803:	e8 69 fc ff ff       	call   1471 <socket@plt+0x1e1>
+    1808:	e9 39 fe ff ff       	jmp    1646 <socket@plt+0x3b6>
+    180d:	ff 15 2d 28 00 00    	call   *0x282d(%rip)        # 4040 <socket@plt+0x2db0>
+    1813:	e9 2e fe ff ff       	jmp    1646 <socket@plt+0x3b6>
+    1818:	89 df                	mov    %ebx,%edi
+    181a:	e8 e1 f9 ff ff       	call   1200 <close@plt>
+    181f:	bf 00 00 00 00       	mov    $0x0,%edi
+    1824:	e8 57 f9 ff ff       	call   1180 <_exit@plt>
+
+Disassembly of section .fini:
+
+000000000000182c <.fini>:
+    182c:	f3 0f 1e fa          	endbr64
+    1830:	48 83 ec 08          	sub    $0x8,%rsp
+    1834:	48 83 c4 08          	add    $0x8,%rsp
+    1838:	c3                   	ret

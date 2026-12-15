@@ -53,7 +53,7 @@ directly — no SSH needed.
 | 07  | fsop     | remote heap      | uncapped read overflows next stream's vtable |
 | 08  | husk     | heap             | use-after-free reclaim of a dangling global |
 | 09  | 3jane    | heap             | self-leaked PIE + UAF tcache poison onto `g_final` |
-| 10  | wintermute | remote (boss)  | bonus — in progress |
+| 10  | wintermute | remote heap (boss) | bonus — self-leaked PIE + UAF tcache poison (no source) |
 
 Each `levelNN/` also has `step.md` (walkthrough for the defense), `flag` (the
 recovered password), and `resources/` (the original source and recon scripts).
